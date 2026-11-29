@@ -110,11 +110,7 @@ export default function GalleryPreview() {
           ))}
         </div>
 
-        <div className="mt-10 text-center">
-          <Link to="/gallery" className="btn btn-primary">
-            View Full Gallery
-          </Link>
-        </div>
+        
       </div>
 
       {open !== null && shown[open] && (
