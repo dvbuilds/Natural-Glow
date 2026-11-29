@@ -216,8 +216,8 @@ function Tile({ item, index, onOpen }) {
     <div
       ref={ref}
       style={{ transitionDelay: `${index * 60}ms` }}
-      className={`group relative overflow-hidden rounded-2xl bg-neutral-100 shadow-sm
-        transition-all duration-700 ease-out
+      className={`group relative overflow-hidden mt-20 rounded-2xl bg-neutral-100 shadow-sm
+        transition-all duration-700 ease-out 
         ${visible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}
     >
       {item ? (
