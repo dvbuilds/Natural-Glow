@@ -91,7 +91,7 @@ export default function GalleryPreview() {
   const [open, setOpen] = useState(null);
 
   return (
-    <section className="section pt-20">
+    <section className="section pt-40">
       <div className="container-x">
         <h2 className="section-title text-center">Gallery</h2>
 
