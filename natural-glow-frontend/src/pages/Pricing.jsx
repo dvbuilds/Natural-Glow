@@ -6,7 +6,7 @@ import Icon from '../components/ui/Icon.jsx';
 import { useServices } from '../context/ServicesContext.jsx';
 import { useSettings } from '../context/SettingsContext.jsx';
 import { usePageMeta } from '../hooks/usePageMeta.js';
-import { SERVICE_CATEGORIES, label } from '../lib/constants.js';
+import { label } from '../lib/constants.js';
 import { formatPrice } from '../lib/format.js';
 
 export default function Pricing() {
@@ -17,8 +17,6 @@ export default function Pricing() {
     description: `Service prices at ${settings.salonName}, plus current offers and bridal packages.`,
     path: '/pricing',
   });
-
-  const groups = SERVICE_CATEGORIES.map((c) => ({ category: c, items: services.filter((s) => s.category === c) })).filter((g) => g.items.length);
 
   return (
     <>
