@@ -91,9 +91,9 @@ export default function MakeupShowcase({ looks: fallbackLooks = LOOKS }) {
           Tap a look to see it up close.
         </p>
 
-        <div className="mt-6 grid gap-10 md:grid-cols-5">
+        <div className="mt-6 grid gap-10 md:grid-cols-4">
           {/* Featured card (left): vertical, image on top, text + button below */}
-          <article className="w-1/2 flex flex-col overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-sm md:col-span-2">
+          <article className="flex flex-col overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-sm md:col-span-2">
             <div className="relative aspect-square w-full overflow-hidden bg-neutral-100">
               <div key={active.id} className="h-full w-full animate-[showcaseIn_.5s_ease-out] motion-reduce:animate-none">
                 <Photo look={active} transform="f_auto,q_auto,w_1000,h_1000,c_fill,g_auto" />
@@ -115,7 +115,7 @@ export default function MakeupShowcase({ looks: fallbackLooks = LOOKS }) {
           </article>
 
           {/* Smaller horizontal rows (right): image left, heading + description right */}
-          <div className="grid gap-3 md:col-span-3 md:grid-rows-3">
+          <div className="grid gap-3 md:col-span-2 md:grid-rows-3">
             {others.map((look) => (
               <button
                 key={look.id}
