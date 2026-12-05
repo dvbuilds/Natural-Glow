@@ -91,7 +91,7 @@ export default function MakeupShowcase({ looks: fallbackLooks = LOOKS }) {
           Tap a look to see it up close.
         </p>
 
-        <div className="mt-6 grid gap-3 md:grid-cols-5">
+        <div className="mt-6 grid gap-6 md:grid-cols-5">
           {/* Featured card (left): vertical, image on top, text + button below */}
           <article className="flex flex-col overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-sm md:col-span-2">
             <div className="relative aspect-square w-full overflow-hidden bg-neutral-100">
