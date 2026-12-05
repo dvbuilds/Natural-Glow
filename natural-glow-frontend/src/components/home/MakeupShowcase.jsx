@@ -142,6 +142,12 @@ export default function MakeupShowcase({ looks: fallbackLooks = LOOKS }) {
             ))}
           </div>
         </div>
+
+        <div className="mt-10 text-center">
+          <Link to="/services" className="btn btn-primary">
+            View All Services
+          </Link>
+        </div>
       </div>
     </section>
   );
