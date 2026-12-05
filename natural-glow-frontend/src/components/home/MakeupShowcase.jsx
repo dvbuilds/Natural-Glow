@@ -115,7 +115,7 @@ export default function MakeupShowcase({ looks: fallbackLooks = LOOKS }) {
           </article>
 
           {/* Smaller horizontal rows (right): image left, heading + description right */}
-          <div className="grid gap-3 md:col-span-2 md:grid-rows-3">
+          <div className="grid gap-10 md:col-span-2 md:grid-rows-3">
             {others.map((look) => (
               <button
                 key={look.id}
