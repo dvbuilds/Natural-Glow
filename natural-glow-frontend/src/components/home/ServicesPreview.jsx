@@ -26,7 +26,7 @@ export default function ServicesPreview() {
         )}
         <div className="mt-10 text-center">
           <Link to="/services" className="btn btn-primary">
-            View All Services
+            View Services
           </Link>
         </div>
       </div>
