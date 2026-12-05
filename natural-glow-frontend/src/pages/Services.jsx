@@ -8,7 +8,7 @@ import { useSettings } from '../context/SettingsContext.jsx';
 import { useServices } from '../context/ServicesContext.jsx';
 import { useDebounce } from '../hooks/useDebounce.js';
 import { usePageMeta } from '../hooks/usePageMeta.js';
-import { SERVICE_CATEGORIES, SERVICE_SORTS, isMakeupService, label } from '../lib/constants.js';
+import { SERVICE_SORTS, isMakeupService, label } from '../lib/constants.js';
 
 const PAGE_SIZE = 9;
 
@@ -25,7 +25,7 @@ export default function Services() {
   const [params, setParams] = useSearchParams();
   const [search, setSearch] = useState('');
   const debounced = useDebounce(search.trim());
-  const category = SERVICE_CATEGORIES.includes(params.get('category')) ? params.get('category') : '';
+  
   const [sort, setSort] = useState('displayOrder');
   const [page, setPage] = useState(1);
 
@@ -68,13 +68,7 @@ export default function Services() {
       <section className="section pt-4">
         <div className="container-x">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by category">
-              {[{ value: '', label: 'All' }, ...SERVICE_CATEGORIES.map((c) => ({ value: c, label: label(c) }))].map((c) => (
-                <button key={c.value} className={`chip ${category === c.value ? 'chip-active' : ''}`} onClick={() => setCategory(c.value)}>
-                  {c.label}
-                </button>
-              ))}
-            </div>
+            
             <div className="flex flex-col gap-3 sm:flex-row">
               <div className="relative">
                 <Icon name="search" size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-ink/40" />
