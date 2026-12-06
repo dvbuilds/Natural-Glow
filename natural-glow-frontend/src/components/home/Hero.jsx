@@ -17,13 +17,13 @@ const SLIDES = [
   //   text: 'Cuts, colour and styling shaped around you, in a calm and welcoming space.',
   //   cta: { to: '/services', label: 'Explore Hair Services' },
   // },
-  // {
-  //   key: 'skin',
-  //   tag: 'Skin & Makeup',
-  //   title: 'Glow That Feels Like You',
-  //   text: 'Facials, skin rituals and makeup that bring out your natural radiance.',
-  //   cta: { to: '/services', label: 'Explore Skin Care' },
-  // },
+  {
+    key: 'mirror',
+    tag: 'Makeup & Elegance',
+    title: 'Glow That Feels Like You',
+    text: 'Natural-looking makeup that enhances your features while keeping your skin fresh, radiant, and flawless.',
+    cta: { to: '/services', label: 'Explore Varities' },
+  },
   {
     key: 'makeup',
     tag: 'Makeup',
