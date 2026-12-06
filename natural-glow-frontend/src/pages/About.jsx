@@ -7,12 +7,12 @@ import { IMAGES } from '../config/images.js';
 import { useServices } from '../context/ServicesContext.jsx';
 import { useSettings } from '../context/SettingsContext.jsx';
 import { usePageMeta } from '../hooks/usePageMeta.js';
-import { label } from '../lib/constants.js';
+import { MAKEUP_CATEGORIES, label } from '../lib/constants.js';
 
 // Edit this copy freely: it is deliberately generic and contains no claims about years, awards or staff.
 const VALUES = [
-  { icon: 'user', title: 'Personal attention', text: 'Tell us what you need and we will recommend a service that suits you.' },
-  { icon: 'tag', title: 'Clear pricing', text: 'Every service is listed with its price on our Pricing page.' },
+  { icon: 'user', title: 'Personal attention', text: 'Tell us about your occasion and outfit and we will recommend a makeup look that suits you.' },
+  { icon: 'tag', title: 'Clear pricing', text: 'Every makeup service is listed with its price on our Pricing page.' },
   { icon: 'calendar', title: 'Easy booking', text: 'Send a request online or on WhatsApp and our team will confirm the time with you.' },
 ];
 
@@ -41,14 +41,15 @@ export default function About() {
             <p className="eyebrow">Our story</p>
             <h2 className="section-title mt-3">A calm place to look and feel your best</h2>
             <p className="mt-5 text-base leading-relaxed text-ink/75">
-              {settings.salonName} is a beauty parlour{settings.address.city ? ` in ${settings.address.city}` : ''} offering care for hair, skin, makeup and brides.
-              Replace this paragraph with your own story: how the salon started, what you care about and what clients can expect when they visit.
+              {/* {settings.salonName} is a beauty parlour{settings.address.city ? ` in ${settings.address.city}` : ''} offering care for hair, skin, makeup and brides. */}
+              {settings.salonName} is a makeup studio{settings.address.city ? ` in ${settings.address.city}` : ''} specialising in bridal, party, reception and 3D makeup.
+              Replace this paragraph with your own story: how the studio started, what you care about and what clients can expect when they visit.
             </p>
             {categories.length > 0 && (
               <div className="mt-6">
                 <p className="text-sm font-medium">What we offer</p>
                 <ul className="mt-2 flex flex-wrap gap-2">
-                  {categories.map((c) => (
+                  {categories.filter((c) => MAKEUP_CATEGORIES.includes(c)).map((c) => (
                     <li key={c}><Link to={`/services?category=${c}`} className="chip">{label(c)}</Link></li>
                   ))}
                 </ul>

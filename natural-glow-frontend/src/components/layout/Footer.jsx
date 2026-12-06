@@ -21,7 +21,8 @@ export default function Footer() {
         <div>
           <p className="font-serif text-3xl">{settings.salonName}</p>
           <p className="mt-3 max-w-xs text-sm text-cream-200/80">
-            {settings.tagline || 'A welcoming beauty parlour for hair, skin, makeup and bridal care.'}
+            {/* {settings.tagline || 'A welcoming beauty parlour for hair, skin, makeup and bridal care.'} */}
+            {settings.tagline || 'Bridal, party and occasion makeup, done beautifully.'}
           </p>
         </div>
 

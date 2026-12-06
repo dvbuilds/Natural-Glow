@@ -8,7 +8,7 @@ import { useSettings } from '../context/SettingsContext.jsx';
 import { useServices } from '../context/ServicesContext.jsx';
 import { useDebounce } from '../hooks/useDebounce.js';
 import { usePageMeta } from '../hooks/usePageMeta.js';
-import { SERVICE_SORTS, isMakeupService, label } from '../lib/constants.js';
+import { MAKEUP_CATEGORIES, SERVICE_SORTS, isMakeupService, label } from '../lib/constants.js';
 
 const PAGE_SIZE = 9;
 
@@ -25,13 +25,17 @@ export default function Services() {
   const [params, setParams] = useSearchParams();
   const [search, setSearch] = useState('');
   const debounced = useDebounce(search.trim());
-  
+  // Makeup-only website: the category filter only offers the makeup categories (Makeup / Bridal).
+  const categoryParam = params.get('category') || '';
+  const category = MAKEUP_CATEGORIES.includes(categoryParam) ? categoryParam : '';
+
   const [sort, setSort] = useState('displayOrder');
   const [page, setPage] = useState(1);
 
   usePageMeta({
     title: `Services | ${settings.salonName}`,
-    description: `Hair, skin, makeup, bridal and more at ${settings.salonName}. Browse our services and book online.`,
+    // description: `Hair, skin, makeup, bridal and more at ${settings.salonName}. Browse our services and book online.`,
+    description: `Bridal, party, reception and 3D makeup at ${settings.salonName}. Browse our makeup services and book online.`,
     path: '/services',
   });
 
@@ -63,12 +67,20 @@ export default function Services() {
 
   return (
     <>
-      <PageHeader eyebrow="What we do" title="Our Services">Find the treatment that suits you, then request an appointment.</PageHeader>
+      {/* <PageHeader eyebrow="What we do" title="Our Services">Find the treatment that suits you, then request an appointment.</PageHeader> */}
+      <PageHeader eyebrow="What we do" title="Our Makeup Services">Find the makeup look that suits you, then request an appointment.</PageHeader>
 
       <section className="section pt-4">
         <div className="container-x">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            
+            {/* Makeup / Bridal filter (the hair, skin, nails, waxing and spa categories are commented out in lib/constants.js) */}
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by category">
+              {[{ value: '', label: 'All' }, ...MAKEUP_CATEGORIES.map((c) => ({ value: c, label: label(c) }))].map((c) => (
+                <button key={c.value || 'all'} type="button" className={`chip ${category === c.value ? 'chip-active' : ''}`} onClick={() => setCategory(c.value)}>
+                  {c.label}
+                </button>
+              ))}
+            </div>
             <div className="flex flex-col gap-3 sm:flex-row">
               <div className="relative">
                 <Icon name="search" size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-ink/40" />
@@ -88,7 +100,7 @@ export default function Services() {
           {error && !services.length && <ErrorState error={error} onRetry={reload} className="mt-6" />}
           {!loading && !error && !items.length && (
             <EmptyState title="No services found">
-              {debounced || category ? 'Try a different category or search term.' : 'Our service menu will appear here shortly.'}
+              {debounced || category ? 'Try a different category or search term.' : 'Our makeup menu will appear here shortly.'}
             </EmptyState>
           )}
           <Pagination meta={meta} onPage={setPage} className="mt-8" />

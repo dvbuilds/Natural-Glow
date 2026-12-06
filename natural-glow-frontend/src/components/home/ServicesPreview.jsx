@@ -1,3 +1,4 @@
+// NOTE: Makeup-only website. This section (hair, skin, nails, waxing, spa...) is no longer used; its import is commented out in pages/Home.jsx.
 import { Link } from 'react-router-dom';
 import { useServices } from '../../context/ServicesContext.jsx';
 import { isMakeupService } from '../../lib/constants.js';

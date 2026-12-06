@@ -1,6 +1,7 @@
 import { createContext, useContext, useMemo } from 'react';
 import { publicApi } from '../api/public.js';
 import { useApi } from '../hooks/useApi.js';
+import { isMakeupService } from '../lib/constants.js';
 
 const ServicesContext = createContext(null);
 
@@ -13,7 +14,9 @@ export function ServicesProvider({ children }) {
   );
 
   const value = useMemo(() => {
-    const services = data || [];
+    // Makeup-only website: any non-makeup/bridal service that may still exist in the database is ignored.
+    // const services = data || [];
+    const services = (data || []).filter(isMakeupService);
     const byId = Object.fromEntries(services.map((s) => [s._id, s]));
     const categories = [...new Set(services.map((s) => s.category))];
     return { services, byId, categories, loading, error, reload };

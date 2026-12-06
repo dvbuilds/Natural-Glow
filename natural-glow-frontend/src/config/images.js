@@ -2,11 +2,12 @@
 // A missing file simply shows a labelled placeholder, so nothing breaks while you gather photos.
 export const IMAGES = {
   hero: '/images/hero.webp',
+  // Makeup-only website: the hair and skin photos are commented out. One image per hero slide (makeup, bridal).
   heroSlides: [
-    
-    '/images/hair.webp',
-    '/images/skin-care.webp',
-    '/images/hero.webp',
+    // '/images/hair.webp',
+    // '/images/skin-care.webp',
+    'https://res.cloudinary.com/dx15zryfj/image/upload/f_auto,q_auto,w_1200/v1793727162/party_ayfgjc.webp',
+    'https://res.cloudinary.com/dx15zryfj/image/upload/f_auto,q_auto,w_1200/v1793727043/bride_cgaagi.webp',
   ],
   aboutMain: '/images/about.webp',
   aboutSecondary: '/images/about-2.webp',

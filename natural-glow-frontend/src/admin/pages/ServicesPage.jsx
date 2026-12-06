@@ -13,7 +13,8 @@ import { AdminPageHeader, FilterBar, FormSection, IconButton, RowActions, Search
 import { useAction } from '../hooks/useAction.js';
 
 const EMPTY = {
-  name: '', category: 'hair', description: '', price: '', priceType: 'fixed', durationMinutes: '', imageUrl: '',
+  name: '', category: 'makeup', // was 'hair' (makeup-only site)
+   description: '', price: '', priceType: 'fixed', durationMinutes: '', imageUrl: '',
   isActive: true, isFeatured: false, displayOrder: 0, seoTitle: '', seoDescription: '',
 };
 

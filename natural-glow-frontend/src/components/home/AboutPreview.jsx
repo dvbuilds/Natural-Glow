@@ -7,15 +7,20 @@ import Icon from '../ui/Icon.jsx';
 
 // Only statements that are true of this website (no years, awards or staff claims).
 const POINTS = [
+  // {
+  //   icon: 'scissors',
+  //   title: 'Hair, skin, makeup & bridal',
+  //   text: 'Everything you need, in one calm and welcoming place.',
+  // },
   {
-    icon: 'scissors',
-    title: 'Hair, skin, makeup & bridal',
-    text: 'Everything you need, in one calm and welcoming place.',
+    icon: 'sparkle',
+    title: 'Makeup & bridal makeup',
+    text: 'Looks for brides, parties and every special occasion, in one calm and welcoming place.',
   },
   {
     icon: 'tag',
     title: 'Clear prices, shown online',
-    text: 'Browse every service and its price before you visit.',
+    text: 'Browse every makeup look and its price before you visit.',
   },
   {
     icon: 'calendar',
@@ -121,7 +126,8 @@ export default function AboutPreview() {
           </h2>
 
           <p className="mt-5 max-w-xl text-base leading-relaxed text-ink/75">
-            {settings.salonName} offers hair, skin, makeup and bridal services in {city}.
+            {/* {settings.salonName} offers hair, skin, makeup and bridal services in {city}. */}
+            {settings.salonName} offers makeup and bridal makeup services in {city}.
             Browse our services and prices, send an appointment request, and we will
             get back to you to confirm the time.
           </p>
@@ -161,7 +167,7 @@ export default function AboutPreview() {
             </Link>
 
             <Link to="/services" className="btn btn-outline">
-              View Services
+              View Makeup Services
             </Link>
 
           </div>

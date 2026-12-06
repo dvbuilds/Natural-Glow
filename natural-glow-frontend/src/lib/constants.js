@@ -1,5 +1,7 @@
 // Mirrors backend src/models/constants.js — keep in sync.
-export const SERVICE_CATEGORIES = ['hair', 'skin', 'makeup', 'bridal', 'nails', 'waxing', 'spa', 'other'];
+// Makeup-only website: the non-makeup categories are commented out (kept for reference / easy restore).
+// export const SERVICE_CATEGORIES = ['hair', 'skin', 'makeup', 'bridal', 'nails', 'waxing', 'spa', 'other'];
+export const SERVICE_CATEGORIES = ['makeup', 'bridal'];
 // "Makeup" services (bridal makeup included). They get their own section on the Home page, are left out of the
 // Home "Services" section, and are listed first on the Services page.
 export const MAKEUP_CATEGORIES = ['makeup', 'bridal'];
@@ -26,14 +28,14 @@ export const ENQUIRY_STATUSES = ['new', 'read', 'replied', 'archived'];
 export const WEEKDAYS = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
 
 const LABELS = {
-  hair: 'Hair',
-  skin: 'Skin & Facials',
+  // hair: 'Hair',
+  // skin: 'Skin & Facials',
   makeup: 'Makeup',
   bridal: 'Bridal',
-  nails: 'Nails',
-  waxing: 'Waxing',
-  spa: 'Spa',
-  other: 'Other',
+  // nails: 'Nails',
+  // waxing: 'Waxing',
+  // spa: 'Spa',
+  // other: 'Other',
   salon: 'Salon',
   events: 'Events',
   bridal_package: 'Bridal package',

@@ -8,27 +8,35 @@ import HeroHighlights from './Highlights.jsx';
 const SLIDE_MS = 4500;
 
 // Add more images to IMAGES.heroSlides (array of paths) in config/images.js; falls back to IMAGES.hero.
+// Makeup-only website: the hair and skin slides are commented out.
 const SLIDES = [
+  // {
+  //   key: 'hair',
+  //   tag: 'Hair',
+  //   title: 'Your Natural Beauty, Elevated',
+  //   text: 'Cuts, colour and styling shaped around you, in a calm and welcoming space.',
+  //   cta: { to: '/services', label: 'Explore Hair Services' },
+  // },
+  // {
+  //   key: 'skin',
+  //   tag: 'Skin & Makeup',
+  //   title: 'Glow That Feels Like You',
+  //   text: 'Facials, skin rituals and makeup that bring out your natural radiance.',
+  //   cta: { to: '/services', label: 'Explore Skin Care' },
+  // },
   {
-    key: 'hair',
-    tag: 'Hair',
+    key: 'makeup',
+    tag: 'Makeup',
     title: 'Your Natural Beauty, Elevated',
-    text: 'Cuts, colour and styling shaped around you, in a calm and welcoming space.',
-    cta: { to: '/services', label: 'Explore Hair Services' },
-  },
-  {
-    key: 'skin',
-    tag: 'Skin & Makeup',
-    title: 'Glow That Feels Like You',
-    text: 'Facials, skin rituals and makeup that bring out your natural radiance.',
-    cta: { to: '/services', label: 'Explore Skin Care' },
+    text: 'Party, reception and 3D makeup looks that bring out your features and last all night.',
+    cta: { to: '/services', label: 'Explore Makeup Looks' },
   },
   {
     key: 'bridal',
     tag: 'Bridal',
     title: 'Your Day, Beautifully Planned',
-    text: 'Complete bridal care from trial to the final touch, with a team that listens.',
-    cta: { to: '/services', label: 'See Bridal Packages' },
+    text: 'Long-wear bridal makeup from trial to the final touch, with a team that listens.',
+    cta: { to: '/services', label: 'See Bridal Makeup' },
   },
 ];
 

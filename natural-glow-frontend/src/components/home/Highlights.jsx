@@ -1,3 +1,4 @@
+import { isMakeupService } from '../../lib/constants.js';
 import { useServices } from '../../context/ServicesContext.jsx';
 import Icon from '../ui/Icon.jsx';
 
@@ -12,10 +13,15 @@ export default function HeroHighlights() {
   const { services } = useServices();
 
   const ITEMS = [
+    // {
+    //   icon: 'scissors',
+    //   title: services.length ? `${services.length}+` : 'Full menu',
+    //   text: 'Services offered',
+    // },
     {
-      icon: 'scissors',
-      title: services.length ? `${services.length}+` : 'Full menu',
-      text: 'Services offered',
+      icon: 'sparkle',
+      title: services.filter(isMakeupService).length ? `${services.filter(isMakeupService).length}+` : 'Makeup',
+      text: 'Makeup looks offered',
     },
     { icon: 'tag', title: 'Clear', text: 'Prices shown online' },
     { icon: 'calendar', title: 'Easy', text: 'Online booking' },
