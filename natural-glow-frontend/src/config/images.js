@@ -6,8 +6,9 @@ export const IMAGES = {
   heroSlides: [
     // '/images/hair.webp',
     // '/images/skin-care.webp',
-    'https://res.cloudinary.com/dx15zryfj/image/upload/f_auto,q_auto,w_1200/v1793727162/party_ayfgjc.webp',
-    'https://res.cloudinary.com/dx15zryfj/image/upload/f_auto,q_auto,w_1200/v1793727043/bride_cgaagi.webp',
+    'https://res.cloudinary.com/dx15zryfj/image/upload/v1796540526/Banner-2_y9da96.webp',
+    'https://res.cloudinary.com/dx15zryfj/image/upload/v1796492820/Engagement_makeup_jxksjh.webp',
+    'https://res.cloudinary.com/dx15zryfj/image/upload/v1796540541/Banner-3_cmkxnq.webp'
   ],
   aboutMain: '/images/about.webp',
   aboutSecondary: '/images/about-2.webp',
