@@ -27,7 +27,7 @@ export default function Navbar() {
       <div className="mx-auto max-w-6xl">
         <div className="flex items-center justify-between gap-4 rounded-full border border-gold-300/60 bg-cream-100/90 px-5 py-2.5 shadow-nav backdrop-blur-md sm:px-7">
           <Link to="/" className="font-serif text-xl leading-none tracking-tight text-olive-900 sm:text-2xl" aria-label={`${settings.salonName} home`}>
-            {settings.salonName}
+            <img src='https://res.cloudinary.com/dx15zryfj/image/upload/v1796665407/Black_White_Bold_Minimal_Creative_Agency_Logo-Photoroom-Photoroom_xwjcul.webp' className='w-full'></img>
           </Link>
 
           <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
