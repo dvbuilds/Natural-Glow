@@ -19,7 +19,8 @@ export default function Footer() {
     <footer className="bg-olive-800 text-cream-100">
       <div className="container-x grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
-          <p className="font-serif text-3xl">{settings.salonName}</p>
+          {/* <p className="font-serif text-3xl">{settings.salonName}</p> */}
+          <img src="https://res.cloudinary.com/dx15zryfj/image/upload/v1796668506/2_ciqsdv.webp" alt="" />
           <p className="mt-3 max-w-xs text-sm text-cream-200/80">
             {/* {settings.tagline || 'A welcoming beauty parlour for hair, skin, makeup and bridal care.'} */}
             {settings.tagline || 'Bridal, party and occasion makeup, done beautifully.'}
