@@ -21,3 +21,7 @@ export const generalLimiter = make(15 * MIN, 600, 'Too many requests. Please try
 export const authLimiter = make(15 * MIN, 10, 'Too many login attempts. Please try again later.');
 // Public forms (appointments, contact): spam protection
 export const formLimiter = make(60 * MIN, 10, 'Too many submissions. Please try again later.');
+
+//Appointment tracking looksups: stop-teacking code guessing
+export const trackLimiter = make(15 * MIN, 60, 'Too many lookups, Please try again later.');
+
