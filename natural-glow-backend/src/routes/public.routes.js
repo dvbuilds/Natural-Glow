@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { validate } from '../middleware/validate.js';
-import { formLimiter } from '../middleware/rateLimiters.js';
+import { formLimiter, trackLimiter } from '../middleware/rateLimiters.js';
 import { idParams } from '../validators/common.js';
 import { publicServiceQuery } from '../validators/service.validator.js';
 import { publicTestimonialQuery } from '../validators/testimonial.validator.js';
@@ -39,7 +39,12 @@ router.post(
   appointmentController.create
 );
 // Customer checks the status of the request they made (confirmed by the salon, rescheduled, …)
-router.get('/appointments/track/:token', validate({ params: trackingParams }), appointmentController.track);
+router.get(
+  '/appointments/track/:token', 
+  trackLimiter,
+  validate({ params: trackingParams }),
+  appointmentController.track
+);
 router.post('/contact', formLimiter, validate({ body: createEnquiryBody }), enquiryController.create);
 
 export default router;
