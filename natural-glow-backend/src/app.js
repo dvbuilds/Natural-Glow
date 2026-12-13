@@ -8,6 +8,7 @@ import { generalLimiter } from './middleware/rateLimiters.js';
 import { sanitizeRequest } from './middleware/sanitize.js';
 import { notFound } from './middleware/notFound.js';
 import { errorHandler } from './middleware/errorHandler.js';
+import { allowMethods } from './middleware/allowMethods.js';
 import { ApiError } from './utils/ApiError.js';
 
 const app = express();
@@ -15,7 +16,26 @@ const app = express();
 app.set('trust proxy', env.TRUST_PROXY); // correct client IPs behind Render's proxy (needed for rate limiting)
 app.disable('x-powered-by');
 
-app.use(helmet());
+app.use(
+  helmet({
+    contentSecurityPolicy: {
+      useDefaults: false,
+      directives: {
+        defaultSrc: ["'none'"],
+        frameAncestors: ["'none'"],
+        baseUri: ["'none'"],
+        formAction: ["'none'"],
+      },
+    },
+    hsts: env.isProd
+      ? { maxAge: 63072000, includeSubDomains: true, preload: true }
+      : false,
+    referrerPolicy: { policy: 'no-referrer' },
+    crossOriginResourcePolicy: { policy: 'cross-origin' },
+    frameguard: { action: 'deny' },
+  })
+);
+app.use(allowMethods);
 app.use(
   cors({
     origin: (origin, cb) => {
