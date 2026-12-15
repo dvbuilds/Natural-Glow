@@ -20,7 +20,7 @@ export default function Footer() {
       <div className="container-x grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           {/* <p className="font-serif text-3xl">{settings.salonName}</p> */}
-          <img src="https://res.cloudinary.com/dx15zryfj/image/upload/v1796668506/2_ciqsdv.webp" alt="" />
+          <img src="https://res.cloudinary.com/dx15zryfj/image/upload/v1797349557/Black_White_Bold_Minimal_Creative_Agency_Logo_6_-Photoroom_c5lnim.webp" alt="" className="w-40" />
           <p className="mt-3 max-w-xs text-sm text-cream-200/80">
             {/* {settings.tagline || 'A welcoming beauty parlour for hair, skin, makeup and bridal care.'} */}
             {settings.tagline || 'Bridal, party and occasion makeup, done beautifully.'}
